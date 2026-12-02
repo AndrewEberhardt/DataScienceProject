@@ -254,8 +254,13 @@ his `energy` layer).
    selection check -0.24 (Berman +0.26). USER DECIDED: no conclusion on protected areas; section 8 removed
    from notebook 6 (beef, limits, conclusion renumbered 8, 9, 10), one sentence in the limits; shared doc
    updated (Other results, question 4). Results of both designs kept in notebook 4.
-   NEXT: neighbours dropped (26.11.2026) but notebook 6 section 7 still shows the Berman-design neighbour
-   result; then the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026).
+   (h) Done (02.12.2026): neighbours (spatial scale) dropped from the article like protected areas. With the
+   main model (26.11.2026, scratch run): own cell 0.26, far ring 60-110 km 0.37 but SE 0.33 by country (ns),
+   and the far ring may bring back regional trends. Notebook 6 section 7 removed (now 7 beef, 8 limits,
+   9 conclusion); hook, literature review, limit (5), extensions and conclusion no longer claim a regional
+   scale. Notebook 4 section 10 kept with a note. Shared doc updated (Other results, comparison table).
+   NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
+   merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
 
 Pushing: git in the Claude Code terminal has no GitHub credentials. Commit there, push with GitHub Desktop.
