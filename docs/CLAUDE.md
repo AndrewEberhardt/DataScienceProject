@@ -50,6 +50,9 @@ A flag `in_tropics` marks cells within 23.44 N / S (the band of Berman et al.).
    characteristics of 2000 x year and province x year fixed effects divide it by about 3 (main model 0.37,
    lower bound 0.12 with cell trends). New message: crop prices do raise deforestation, about 16% of tree
    cover loss over 2001-2025 (45 Mha), against 36% with the Berman design.
+   Since 02.12.2026 (permutation and sensitivity checks), the result is reported as a RANGE: beta 0.12 (cell
+   trends) to 0.37 (main model), 5% to 16% of 2001-2025 loss due to prices. The sign is robust (permutation
+   p = 0.004, positive with cell trends); the size is not (Cinelli-Hazlett, Oster).
 
 ## Research design: Berman et al. (2023), finer and longer
 
@@ -86,6 +89,7 @@ asinh(Defor[c,t]) = beta * ln(Price[c,t]) + eta[c] + nu[province, t] + mu[forest
   (roads, population, farm area): prices may have changed it (bad controls).
 - Lower bound: + a linear trend for each cell (`cell_id[t]` in pyfixest). The Berman design (cell +
   country x year only) is kept as the comparison.
+- Framing (decided 02.12.2026): report the range 0.12 to 0.37 (5% to 16% of loss), not 0.37 alone.
 - Sample: cells with a cattle density and a protected share (474,721 of 511,427).
 
 ### Variables and choices
@@ -226,9 +230,19 @@ his `energy` layer).
    partialled out once (Frisch-Waugh-Lovell), each draw only demeans the new index. Result
    `results/permutation_main_9km.csv` (first row true beta), figure `permutation_main.png`. Options for further
    checks (Cinelli-Hazlett, Oster, DML) in `docs/sensitivity_dml_options.pdf`.
+   (e) Done (02.12.2026), section 16, sensitivity to unobserved confounders, `scripts/sensitivity_main_model.py`
+   (about 2 min, 10 GB; data built by `scripts/main_model_data.py`, shared with the permutation script),
+   `results/sensitivity_9km.csv`. Computed from residual sums of squares after FWL; reproduces ladder steps 1,
+   3 and 4 exactly. Cinelli-Hazlett: robustness value 0.84% (beta = 0), 0.25% (not significant, clustered SE).
+   A confounder as strong as forest deciles x year would bring beta to -0.35 (k for beta = 0: 0.5); as strong
+   as average suitability x year: 0.16 (k = 1.7); protected and cattle need k > 20. Province x year explains
+   45% of the index (bounds meaningless, not reported). Oster (Berman design -> main model, R2 net of cell FE
+   0.066 -> 0.155): delta 1.13 and beta* 0.04 with R_max = 1.3 R2; delta 0.34 with 2 R2; with total R2
+   (0.76, R_max capped at 1) delta 0.06. Reading: sign robust, size depends on no confounder as strong as the
+   dynamics of deforestation fronts, so the result is the range 0.12 (cell trends) to 0.37.
    Shared doc for the professor (Claude Docs, English): https://claude.ai/artifact/QAi9Ak2BU776rzYqUDRjFw.
-   NEXT: sensitivity to unobserved confounders (Cinelli-Hazlett robustness value, Oster delta on the ladder)
-   as section 16 of notebook 4; DML optional. Depending on the professor, rerun protected areas (section 11)
+   NEXT: notebook 6 rewritten around the range 0.12-0.37 (hook, sections 4, 5, limits), with the permutation
+   and sensitivity results; DML optional. Depending on the professor, rerun protected areas (section 11)
    with the main model (neighbours dropped on 26.11.2026); then the user writes the article text.
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
 
