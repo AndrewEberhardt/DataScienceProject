@@ -1,0 +1,64 @@
+part,a,b,value
+residual index correlation,t-2,t-2,1.0
+residual index correlation,t-2,t-1,0.5313953022250176
+residual index correlation,t-2,t,0.002640737756179758
+residual index correlation,t-2,t+1,-0.1536738457354583
+residual index correlation,t-2,t+2,-0.09549202210840474
+residual index correlation,t-1,t-2,0.5313953022250176
+residual index correlation,t-1,t-1,1.0
+residual index correlation,t-1,t,0.5253067273187579
+residual index correlation,t-1,t+1,-0.07335148172482397
+residual index correlation,t-1,t+2,-0.20296655483658385
+residual index correlation,t,t-2,0.002640737756179758
+residual index correlation,t,t-1,0.5253067273187579
+residual index correlation,t,t,1.0
+residual index correlation,t,t+1,0.47669457194956144
+residual index correlation,t,t+2,-0.08932897478990756
+residual index correlation,t+1,t-2,-0.1536738457354583
+residual index correlation,t+1,t-1,-0.07335148172482397
+residual index correlation,t+1,t,0.47669457194956144
+residual index correlation,t+1,t+1,1.0
+residual index correlation,t+1,t+2,0.5473531229623173
+residual index correlation,t+2,t-2,-0.09549202210840474
+residual index correlation,t+2,t-1,-0.20296655483658385
+residual index correlation,t+2,t,-0.08932897478990756
+residual index correlation,t+2,t+1,0.5473531229623173
+residual index correlation,t+2,t+2,1.0
+distributed lags and leads,lnP_m2,estimate,0.5793439965272739
+distributed lags and leads,lnP_m2,se,0.0495676449715812
+distributed lags and leads,lnP_m1,estimate,-0.15676346426409715
+distributed lags and leads,lnP_m1,se,0.04741021240415389
+distributed lags and leads,lnP,estimate,0.5062920538857659
+distributed lags and leads,lnP,se,0.05452245154443562
+distributed lags and leads,lnP_f1,estimate,0.010919219334612245
+distributed lags and leads,lnP_f1,se,0.04709196057758361
+distributed lags and leads,lnP_f2,estimate,0.48673924570101085
+distributed lags and leads,lnP_f2,se,0.04501177458758137
+price change autocorrelation,banana,lag 1,-0.07543934841888555
+price change autocorrelation,banana,lag 2,-0.35827549715197143
+price change autocorrelation,cocoa,lag 1,0.25889116555694225
+price change autocorrelation,cocoa,lag 2,-0.3635509922834774
+price change autocorrelation,coconut,lag 1,-0.047992483134907546
+price change autocorrelation,coconut,lag 2,-0.6506780483646925
+price change autocorrelation,coffee,lag 1,0.05356118055028531
+price change autocorrelation,coffee,lag 2,-0.2644134455487602
+price change autocorrelation,cotton,lag 1,-0.0553787639236746
+price change autocorrelation,cotton,lag 2,-0.40963657007083626
+price change autocorrelation,maize,lag 1,0.18362337232647075
+price change autocorrelation,maize,lag 2,-0.3997352556718885
+price change autocorrelation,oil palm,lag 1,0.10238922872796256
+price change autocorrelation,oil palm,lag 2,-0.4988434241055192
+price change autocorrelation,rice,lag 1,-0.0932826210832221
+price change autocorrelation,rice,lag 2,-0.3939088416043169
+price change autocorrelation,soybean,lag 1,0.3233503660476991
+price change autocorrelation,soybean,lag 2,-0.442429671283409
+price change autocorrelation,sugarcane,lag 1,-0.06986019265302706
+price change autocorrelation,sugarcane,lag 2,-0.2718869542549967
+price change autocorrelation,tea,lag 1,-0.1830914533989643
+price change autocorrelation,tea,lag 2,0.16733117741808604
+price change autocorrelation,tobacco,lag 1,0.3978818498843749
+price change autocorrelation,tobacco,lag 2,-0.05823147011659425
+price change autocorrelation,wheat,lag 1,0.26142182059430014
+price change autocorrelation,wheat,lag 2,-0.27353964877394665
+price change autocorrelation,mean of the 13 crops,lag 1,0.08123647085195028
+price change autocorrelation,mean of the 13 crops,lag 2,-0.32444604937017874
