@@ -289,8 +289,13 @@ his `energy` layer).
    block) -> `results/dml_9km.csv`, `figures/dml.png`: L check (linear, out of fold) 0.35; A trees on controls
    0.28 (0.04); B forest only through trees 0.36; C + lat/lon 0.24. All inside 0.12-0.37: 0.37 = upper end.
    Shared doc Table 5 + question; PDF section 6; notebook 6 (section 4 point 7 + DML table, section 5, limits).
-   STILL TO DO (optional): shape of the price effect (bins of the residualized index); table log(y + c) / asinh
-   by unit vs PPML. Heterogeneity (continent, forest cover) only if time.
+   (l) Done (02.12.2026), why not log(y + c): `scripts/log_constant_main_model.py` (main model, all cells, 16 min)
+   -> `results/log_constant_9km.csv`, `figures/log_constant.png`, notebook 4 end of section 17, notebook 6
+   table in section 4, shared doc (after Table 4), PDF section 5. beta: log(y+1) ha 0.20, asinh ha 0.23,
+   log(y+1) px 0.33, asinh px 0.37, log(y+0.01) px 0.64, asinh m2 0.82, log(y+0.0001) px 0.96 (professor's
+   suggestion), log(y) zeros dropped 0.16; PPML 0.37 whatever the unit.
+   STILL TO DO (optional): shape of the price effect (bins of the residualized index). Heterogeneity
+   (continent, forest cover) only if time.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
