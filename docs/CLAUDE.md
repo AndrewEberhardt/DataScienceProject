@@ -281,10 +281,16 @@ his `energy` layer).
    `results/ppml_main_9km.csv` (mean, scaled SE) and uses it: main 16% (46 Mha), shock 1.2%, +10% prices
    0.41 Mha/yr, cocoa 2024 +3.2% (0.73 Mha); Berman design 31%. Notebooks 4 (section 17) and 6, shared doc, PDF
    updated; methods explainer doc (French) https://claude.ai/artifact/DFcqbaFwbjHxRmEqnixEPi.
-   Professor's new requests (02.12.2026), TO DO: standardized coefficient (1 SD of the index after FE);
-   DML (asinh, partially linear, FE partialled out, LightGBM, cross-fitting by block); shape of the price effect
-   (bins of the residualized index); table log(y + c) / asinh by unit vs PPML. Heterogeneity (continent, forest
-   cover) only if time.
+   (k) Done (02.12.2026), professor's requests, notebook 4 section 18 (Summary now 19), `scripts/dml_main_model.py`
+   (all cells, 15 min, sklearn HistGradientBoosting; lightgbm not installed):
+   standardized effect = beta x SD of ln index after FE and controls (0.031): +1.1% per SD in the main model
+   (asinh and PPML), raw SD 0.22 would give 8.1% (not used) -> `results/standardized_9km.csv`.
+   DML (partially linear, within-group, 5 folds of 0.5 degree blocks, FE removed from predictions too, SE by
+   block) -> `results/dml_9km.csv`, `figures/dml.png`: L check (linear, out of fold) 0.35; A trees on controls
+   0.28 (0.04); B forest only through trees 0.36; C + lat/lon 0.24. All inside 0.12-0.37: 0.37 = upper end.
+   Shared doc Table 5 + question; PDF section 6; notebook 6 (section 4 point 7 + DML table, section 5, limits).
+   STILL TO DO (optional): shape of the price effect (bins of the residualized index); table log(y + c) / asinh
+   by unit vs PPML. Heterogeneity (continent, forest cover) only if time.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
