@@ -306,6 +306,11 @@ his `energy` layer).
    effect 0.38/0.36; lead t+2 0.16 in 2001-2012 vs 0.59 in 2013-2025 (hypothesis: Hansen detection change ~2011-13).
    Rule written everywhere: PPML for the reported numbers, asinh for checks that need a linear model or many fits.
    Analyses are FINISHED; no new runs unless the user asks.
+   OPTIONAL, only if time (user decision 02.12.2026, in this order): (1) leads test on Berman et al.'s own
+   replication files (0.5 degree, 2001-2018, ~10 min): if the t+2 lead shows up there too, the problem is in the
+   published design, not in our data choices; (2) Rotemberg weights (Goldsmith-Pinkham et al. 2020): which crops
+   carry the identification; (3) test the Hansen detection-change hypothesis (lead small before 2013); (4) another
+   design (IV, other prices): out of scope before December 18.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
