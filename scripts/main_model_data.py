@@ -133,3 +133,24 @@ def partial_out(dm, Zc, yr, vectors, batch=8):
         for j in range(len(chunk)):
             G[:, i + j] = Zt(Zb[:, j])
     return vd, zv, (G + G.T) / 2, Zt
+
+def panel(c, alpha, prices, Y, extra=()):
+    """Long panel (cell, year) of the main sample for pyfixest: asinh outcome y, pixel count loss, log index lnP,
+    0.5 degree block (cluster), country x year (ct), province x year (pt), forest decile x year (fy), the controls
+    of 2000, a time trend t, and the columns `extra` of c."""
+    n = len(c)
+    rep = lambda v: np.repeat(np.asarray(v), T)
+    yr = np.tile(YEARS, n)
+    loss = c[[f"loss25_{y}" for y in YEARS]].to_numpy(float).ravel()
+    d = pd.DataFrame({
+        "cell_id": rep(c.cell_id), "year": yr, "y": Y.ravel().astype(np.float32), "loss": loss,
+        "lnP": np.log(alpha @ prices.T).ravel().astype(np.float32),
+        "block": rep((c.row // 6) * 720 + c.col // 6),
+        "ct": rep(pd.factorize(c.iso3)[0]).astype(np.int64) * 10000 + yr,
+        "pt": rep(pd.factorize(c.gid_1)[0]).astype(np.int64) * 10000 + yr,
+        "fy": rep(c.fdec).astype(np.int64) * 10000 + yr,
+        "t": (yr - 2000).astype(np.float32),
+    })
+    for k in list(CONTROLS) + list(extra):
+        d[k] = rep(c[k]).astype(np.float32)
+    return d

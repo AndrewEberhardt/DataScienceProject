@@ -73,7 +73,7 @@ asinh(Defor[c,t]) = beta * ln(Price[c,t]) + eta[c] + nu[country, t] + e[c,t]
   crop i (World Bank Pink Sheet, base 100 in 2000). Contemporaneous price in the baseline,
   lags t-1 and t-2 as robustness.
 - Estimation: `pyfixest.feols` (three-way fixed effects are not possible in `linearmodels`).
-  PPML (`pyfixest.fepois`) on pixel counts as robustness.
+  PPML (`pyfixest.fepois`) on pixel counts: main results since 02.12.2026 (see Main model below).
 - Standard errors: clustered at a level coarser than the 9 km cell (0.5 degree block or GADM province),
   because neighbouring cells are strongly correlated; Conley (500 and 1000 km) as robustness.
   Berman et al. cluster by 0.5 degree cell.
@@ -89,7 +89,12 @@ asinh(Defor[c,t]) = beta * ln(Price[c,t]) + eta[c] + nu[province, t] + mu[forest
   (roads, population, farm area): prices may have changed it (bad controls).
 - Lower bound: + a linear trend for each cell (`cell_id[t]` in pyfixest). The Berman design (cell +
   country x year only) is kept as the comparison.
-- Framing (decided 02.12.2026): report the range 0.12 to 0.37 (5% to 16% of loss), not 0.37 alone.
+- Framing (decided 02.12.2026): report a range, not one number.
+- Estimation (decided 02.12.2026, after the professor's comment on asinh): MAIN RESULTS IN PPML (`fepois` on pixel
+  counts, elasticity), asinh OLS kept for the replication of Berman et al. and for the checks that need a linear
+  model (leads, permutation, Cinelli-Hazlett, Oster). No log-log: 31% of cell-years are zeros; ln(y + c) and asinh
+  depend on c and units (Chen and Roth 2024, QJE). PPML main model 0.30 (SE 0.14) on 20% of cells -> 13% of
+  2001-2025 loss (38 Mha, CI 1-24%); lower end = cell trends in OLS, 5% (16 Mha). Article range: 5% to 13%.
 - Sample: cells with a cattle density and a protected share (474,721 of 511,427).
 
 ### Variables and choices
@@ -259,6 +264,15 @@ his `energy` layer).
    and the far ring may bring back regional trends. Notebook 6 section 7 removed (now 7 beef, 8 limits,
    9 conclusion); hook, literature review, limit (5), extensions and conclusion no longer claim a regional
    scale. Notebook 4 section 10 kept with a note. Shared doc updated (Other results, comparison table).
+   (i) Done (02.12.2026), PPML as main estimation, notebook 4 section 17 (Summary is now 18),
+   `scripts/ppml_main_model.py` (20% random sample of cells, seed 0: the full sample needs more than 40 GB and
+   swaps for hours; `python scripts/ppml_main_model.py 0.2 0 2,3` reruns chosen steps), `results/ppml_ladder_9km.csv`:
+   step 1 0.84 (0.09) [all cells 0.81 (0.07)], 2 0.42, 3 0.64, 4 MAIN 0.30 (0.14, p 0.03); cell trends (step 5)
+   do not converge (> 1 h), block trends (5b) stopped after 30 min. `scripts/ppml_effect_size.py` ->
+   `results/effect_size_ppml_9km.csv` (same formulas as section 15, reproduces the asinh numbers exactly): main
+   13% (38 Mha, CI 1-24%), typical shock 1.0%, +10% prices 0.33 Mha/yr, cocoa 2024 +2.6% (0.60 Mha); Berman
+   design 32%. PPML permutation dropped (about 4 min per draw). Notebook 6 rewritten (hook, section 4 with the
+   PPML ladder table, section 5, limits, conclusion, A.2); shared doc Table 4 + question 5; PDF section 5.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
