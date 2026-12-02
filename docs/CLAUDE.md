@@ -165,7 +165,7 @@ his `energy` layer).
    variation of the own index.
    Protected areas Done (19.11.2026), section 11 (WDPA Nov 2026, `scripts/build_protected_areas.py`,
    `grid_protected.csv.gz`): interaction lnP x share protected before 2001. Raw +0.06 (ns); with forest
-   deciles x lnP -0.30; strict (IUCN I-IV) -0.33, with deciles -0.63; share protected 2001-2025 +0.26
+   deciles x lnP -0.30; strict (IUCN I-IV) -0.33, with deciles -0.63; share protected 2001-2025 +0.26 [Berman design; with the main model the sign flips, see task 7(g)]
    (new areas created where pressure was high: selection, not causal).
    (c) Done (19.11.2026), section 12, `scripts/compare_berman.py` -> `berman_comparison.csv`, `berman_prices.csv`.
    Berman replication data (Zenodo 7044013, in ~/Data/berman_replication/). His regression in Python on his data: 1.267 (0.088), exact. Matched
@@ -229,7 +229,7 @@ his `energy` layer).
    by `scripts/permutation_main_model.py` (run from the repo root, about 15 min, 10 GB): FE and the 72 controls
    partialled out once (Frisch-Waugh-Lovell), each draw only demeans the new index. Result
    `results/permutation_main_9km.csv` (first row true beta), figure `permutation_main.png`. Options for further
-   checks (Cinelli-Hazlett, Oster, DML) in `docs/sensitivity_dml_options.pdf`.
+   checks: `docs/robustness_main_result.pdf` (2 pages: permutation, Cinelli-Hazlett, Oster, range; DML not done).
    (e) Done (02.12.2026), section 16, sensitivity to unobserved confounders, `scripts/sensitivity_main_model.py`
    (about 2 min, 10 GB; data built by `scripts/main_model_data.py`, shared with the permutation script),
    `results/sensitivity_9km.csv`. Computed from residual sums of squares after FWL; reproduces ladder steps 1,
@@ -241,9 +241,21 @@ his `energy` layer).
    (0.76, R_max capped at 1) delta 0.06. Reading: sign robust, size depends on no confounder as strong as the
    dynamics of deforestation fronts, so the result is the range 0.12 (cell trends) to 0.37.
    Shared doc for the professor (Claude Docs, English): https://claude.ai/artifact/QAi9Ak2BU776rzYqUDRjFw.
-   NEXT: notebook 6 rewritten around the range 0.12-0.37 (hook, sections 4, 5, limits), with the permutation
-   and sensitivity results; DML optional. Depending on the professor, rerun protected areas (section 11)
-   with the main model (neighbours dropped on 26.11.2026); then the user writes the article text.
+   (f) Done (02.12.2026): notebook 6 rewritten around the range 0.12-0.37 (hook, sections 4, 5, 10, 11, A.2,
+   A.4; sensitivity table in section 4, range band on the share figure, permutation histogram of the main
+   model). Shared doc for the professor updated (lead, Table 2 permutation row, new Table 3 sensitivity,
+   size table, question 1). DML decided against (02.12.2026): it only checks the functional form of observed
+   controls, while the result is fragile to unobserved ones.
+   (g) Done (02.12.2026), protected areas rerun with the main model, `scripts/protected_main_model.py` (about
+   20 min, 12 GB; `... 6` reruns only spec 6), `results/protected_areas_main.csv`, notebook 4 end of section 11,
+   figure `protected_areas_main.png` (both designs). The interaction CHANGES SIGN: share protected x lnP +0.96
+   (Berman design +0.06 ns), with forest deciles x lnP +0.92 (Berman -0.30); strict alone -0.49 (Berman -0.33),
+   but with strict and other protection together both positive (strict +0.55, other +1.19, main effect 0.27);
+   selection check -0.24 (Berman +0.26). USER DECIDED: no conclusion on protected areas; section 8 removed
+   from notebook 6 (beef, limits, conclusion renumbered 8, 9, 10), one sentence in the limits; shared doc
+   updated (Other results, question 4). Results of both designs kept in notebook 4.
+   NEXT: neighbours dropped (26.11.2026) but notebook 6 section 7 still shows the Berman-design neighbour
+   result; then the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
 
 Pushing: git in the Claude Code terminal has no GitHub credentials. Commit there, push with GitHub Desktop.
