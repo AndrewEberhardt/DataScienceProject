@@ -294,8 +294,18 @@ his `energy` layer).
    table in section 4, shared doc (after Table 4), PDF section 5. beta: log(y+1) ha 0.20, asinh ha 0.23,
    log(y+1) px 0.33, asinh px 0.37, log(y+0.01) px 0.64, asinh m2 0.82, log(y+0.0001) px 0.96 (professor's
    suggestion), log(y) zeros dropped 0.16; PPML 0.37 whatever the unit.
-   STILL TO DO (optional): shape of the price effect (bins of the residualized index). Heterogeneity
-   (continent, forest cover) only if time.
+   (m) Done (02.12.2026), LEADS TEST OF THE MAIN MODEL FAILS: `scripts/leads_shape_main_model.py`,
+   `scripts/leads_diagnostic.py`, `scripts/permutation_leads.py` (1,000 draws + `loo`). Index t+2 0.43 vs t 0.44
+   (2001-2023; cell trends 0.19 vs 0.17); t-2..t+2 together 0.58, -0.16, 0.51, 0.01, 0.49; permutation p t 0.011,
+   t+2 0.003; residual corr(t, t+2) -0.09; no single crop drives it. FRAMING (applied in notebook 6, shared doc,
+   methods doc, PDF): association robust to controls and permutation, NOT an established causal effect; 5-16% are
+   upper bounds. Shape: close to linear (square -0.38, t -2.3; rises 0.32, falls 0.42). Notebook 4 section 19.
+   (n) Done (02.12.2026), heterogeneity: `scripts/heterogeneity_main_model.py` (asinh, effect + leads per group),
+   `scripts/ppml_heterogeneity.py` (PPML by forest cover, 5 groups). Region: LatAm 0.42, Asia-Pac 0.38, Africa
+   0.23. Forest low/mid/high: asinh 0.21/0.41/0.53, PPML 0.87/0.49/0.22 -> reverses, NOT interpreted. Period:
+   effect 0.38/0.36; lead t+2 0.16 in 2001-2012 vs 0.59 in 2013-2025 (hypothesis: Hansen detection change ~2011-13).
+   Rule written everywhere: PPML for the reported numbers, asinh for checks that need a linear model or many fits.
+   Analyses are FINISHED; no new runs unless the user asks.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
