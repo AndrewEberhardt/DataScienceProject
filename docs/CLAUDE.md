@@ -219,9 +219,17 @@ his `energy` layer).
    (104 Mha), lower bound 5%; 2024 cocoa spike (+121% real) +3.2% (0.73 Mha). Formula: loss x
    exp(-beta (lnP - lnP 2001)) with observed loss (not the decile model of section 6). GAEZ spreads cocoa over
    all humid forests (median weight 7%, max 21%), so no cocoa map by country. Figure `share_due_to_prices.png`.
+   (d) Done (02.12.2026), section 14, permutation test of the MAIN model (section 7 only tested the Berman
+   design, p = 0.006): price series shuffled across the 13 crops, 1,000 draws, same cells, outcome, controls
+   and fixed effects. True beta 0.3693, p = 0.004, 95th percentile of |beta| under permutation 0.25. Computed
+   by `scripts/permutation_main_model.py` (run from the repo root, about 15 min, 10 GB): FE and the 72 controls
+   partialled out once (Frisch-Waugh-Lovell), each draw only demeans the new index. Result
+   `results/permutation_main_9km.csv` (first row true beta), figure `permutation_main.png`. Options for further
+   checks (Cinelli-Hazlett, Oster, DML) in `docs/sensitivity_dml_options.pdf`.
    Shared doc for the professor (Claude Docs, English): https://claude.ai/artifact/QAi9Ak2BU776rzYqUDRjFw.
-   NEXT: depending on the professor, rerun neighbours (section 10) and protected areas (section 11) with the
-   main model; then the user writes the article text.
+   NEXT: sensitivity to unobserved confounders (Cinelli-Hazlett robustness value, Oster delta on the ladder)
+   as section 16 of notebook 4; DML optional. Depending on the professor, rerun protected areas (section 11)
+   with the main model (neighbours dropped on 26.11.2026); then the user writes the article text.
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
 
 Pushing: git in the Claude Code terminal has no GitHub credentials. Commit there, push with GitHub Desktop.
