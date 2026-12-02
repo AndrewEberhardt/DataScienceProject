@@ -93,8 +93,10 @@ asinh(Defor[c,t]) = beta * ln(Price[c,t]) + eta[c] + nu[province, t] + mu[forest
 - Estimation (decided 02.12.2026, after the professor's comment on asinh): MAIN RESULTS IN PPML (`fepois` on pixel
   counts, elasticity), asinh OLS kept for the replication of Berman et al. and for the checks that need a linear
   model (leads, permutation, Cinelli-Hazlett, Oster). No log-log: 31% of cell-years are zeros; ln(y + c) and asinh
-  depend on c and units (Chen and Roth 2024, QJE). PPML main model 0.30 (SE 0.14) on 20% of cells -> 13% of
-  2001-2025 loss (38 Mha, CI 1-24%); lower end = cell trends in OLS, 5% (16 Mha). Article range: 5% to 13%.
+  depend on c and units (Chen and Roth 2024, QJE). PPML main model on ALL cells = mean of 5 disjoint random
+  groups of 20% (memory): 0.374 (SE 0.106, scaled x1.78 by the Berman-design ratio) = asinh 0.369 -> 16% of
+  2001-2025 loss (46 Mha, CI 8-24%); lower end = cell trends in OLS, 5% (16 Mha). Article range: 5% to 16%,
+  against 31% (PPML Berman design 0.81) to 36% (asinh): between a sixth and half.
 - Sample: cells with a cattle density and a protected share (474,721 of 511,427).
 
 ### Variables and choices
@@ -273,6 +275,16 @@ his `energy` layer).
    13% (38 Mha, CI 1-24%), typical shock 1.0%, +10% prices 0.33 Mha/yr, cocoa 2024 +2.6% (0.60 Mha); Berman
    design 32%. PPML permutation dropped (about 4 min per draw). Notebook 6 rewritten (hook, section 4 with the
    PPML ladder table, section 5, limits, conclusion, A.2); shared doc Table 4 + question 5; PDF section 5.
+   (j) Done (02.12.2026), PPML on all cells: `python scripts/ppml_main_model.py folds 1,4` (5 disjoint groups,
+   seeds 100-104 in ppml_ladder_9km.csv, about 25 min); groups 0.24/0.43/0.41/0.39/0.40, mean 0.374; step 1 mean
+   0.814 vs 0.813 all cells at once (validates the averaging). `scripts/ppml_effect_size.py` writes
+   `results/ppml_main_9km.csv` (mean, scaled SE) and uses it: main 16% (46 Mha), shock 1.2%, +10% prices
+   0.41 Mha/yr, cocoa 2024 +3.2% (0.73 Mha); Berman design 31%. Notebooks 4 (section 17) and 6, shared doc, PDF
+   updated; methods explainer doc (French) https://claude.ai/artifact/DFcqbaFwbjHxRmEqnixEPi.
+   Professor's new requests (02.12.2026), TO DO: standardized coefficient (1 SD of the index after FE);
+   DML (asinh, partially linear, FE partialled out, LightGBM, cross-fitting by block); shape of the price effect
+   (bins of the residualized index); table log(y + c) / asinh by unit vs PPML. Heterogeneity (continent, forest
+   cover) only if time.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.

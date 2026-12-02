@@ -22,6 +22,9 @@ Output: data/processed/results/ppml_ladder_9km.csv. Run from the repository root
     python scripts/ppml_main_model.py 0.2 1        20% of the cells, seed 1 (stability check, appended)
     python scripts/ppml_main_model.py 0.2 0 2,3,5b  only these specifications (others kept in the file)
     python scripts/ppml_main_model.py test 0.03    3% of the cells, nothing saved (syntax and timing check)
+    python scripts/ppml_main_model.py folds 1,4    all cells, split into 5 disjoint random groups of 20% (each fits
+                                                   in memory), each estimated separately; saved with sample 0.2 and
+                                                   seed 100 + group (100 to 104); the article averages the 5 groups
 """
 import sys
 import time
@@ -42,43 +45,54 @@ SPECS = {"1": ("1. Cell + country x year FE", "", "cell_id + ct"),
          "4": ("4. Province x year FE (with 2 and 3)", CTRL, "cell_id + pt + fy"),
          "5b": ("5b. + block trends (0.5 degree)", CTRL, "cell_id + block[t] + pt + fy")}
 TEST = len(sys.argv) > 1 and sys.argv[1] == "test"
-FRAC = float(sys.argv[2] if TEST else (sys.argv[1] if len(sys.argv) > 1 else 0.2))
-SEED = int(sys.argv[2]) if not TEST and len(sys.argv) > 2 else 0
-RUN = sys.argv[3].split(",") if len(sys.argv) > 3 else list(SPECS)          # e.g. "2,3,5b"
+FOLDS = len(sys.argv) > 1 and sys.argv[1] == "folds"
+if FOLDS:
+    FRAC, RUN = 0.2, sys.argv[2].split(",") if len(sys.argv) > 2 else ["1", "4"]
+else:
+    FRAC = float(sys.argv[2] if TEST else (sys.argv[1] if len(sys.argv) > 1 else 0.2))
+    SEED = int(sys.argv[2]) if not TEST and len(sys.argv) > 2 else 0
+    RUN = sys.argv[3].split(",") if len(sys.argv) > 3 else list(SPECS)      # e.g. "2,3,5b"
 
-c, alpha, prices, Y = load()
-if FRAC < 1:
-    keep = np.random.default_rng(SEED).random(len(c)) < FRAC
-    c, alpha, Y = c[keep].reset_index(drop=True), alpha[keep], Y[keep]
-log(f"{len(c):,} cells ({FRAC:.0%} sample, seed {SEED})")
-d = panel(c, alpha, prices, Y)
-log(f"panel: {len(d):,} rows, {(d.loss == 0).mean():.1%} zeros")
+c_all, alpha_all, prices, Y_all = load()
+if FOLDS:
+    group = np.random.default_rng(100).integers(0, 5, len(c_all))           # 5 disjoint groups of cells
+    samples = [(100 + g, group == g) for g in range(5)]
+elif FRAC < 1:
+    samples = [(SEED, np.random.default_rng(SEED).random(len(c_all)) < FRAC)]
+else:
+    samples = [(SEED, np.ones(len(c_all), bool))]
 
-rows = []
-for name, ctrl, fe in [SPECS[k] for k in RUN]:
-    t0 = time.time()
-    try:
-        # cell trends converge slowly in the demeaning step: allow more iterations
-        fit = pf.fepois(f"loss ~ lnP{ctrl} | {fe}", d, vcov={"CRV1": "block"}, lean=True,
-                        demeaner=pf.LsmrDemeaner(fixef_maxiter=20000 if "[t]" in fe else 1000))
-    except Exception as e:                                         # e.g. varying slopes not supported in fepois
-        log(f"{name}: FAILED ({type(e).__name__}: {str(e)[:200]})")
-        continue
-    t = fit.tidy().reset_index().rename(columns={"Coefficient": "term"})
-    t = t[t.term == "lnP"]
-    t.insert(0, "model", name)
-    t["N"] = fit._N
-    t["sample"], t["seed"] = FRAC, SEED
-    rows.append(t)
-    log(f"{name:40s} elasticity {t.Estimate.iloc[0]:.3f} ({t['Std. Error'].iloc[0]:.3f}), N {fit._N:,}, "
-        f"{time.time() - t0:.0f} s")
-    if not TEST:                                                   # saved as it goes, other seeds kept
-        new = pd.concat(rows, ignore_index=True)
+for SEED, keep in samples:
+    c, alpha, Y = c_all[keep].reset_index(drop=True), alpha_all[keep], Y_all[keep]
+    log(f"{len(c):,} cells ({FRAC:.0%} sample, seed {SEED})")
+    d = panel(c, alpha, prices, Y)
+    log(f"panel: {len(d):,} rows, {(d.loss == 0).mean():.1%} zeros")
+    rows = []
+    for name, ctrl, fe in [SPECS[k] for k in RUN]:
+        t0 = time.time()
         try:
-            old = pd.read_csv(OUT)
-            same = (old["sample"] == FRAC) & (old.seed == SEED) & old.model.isin(new.model)
-            new = pd.concat([old[~same], new], ignore_index=True).sort_values(["sample", "seed", "model"])
-        except FileNotFoundError:
-            pass
-        new.to_csv(OUT, index=False)
+            # cell trends converge slowly in the demeaning step: allow more iterations
+            fit = pf.fepois(f"loss ~ lnP{ctrl} | {fe}", d, vcov={"CRV1": "block"}, lean=True,
+                            demeaner=pf.LsmrDemeaner(fixef_maxiter=20000 if "[t]" in fe else 1000))
+        except Exception as e:                                         # e.g. varying slopes not supported in fepois
+            log(f"{name}: FAILED ({type(e).__name__}: {str(e)[:200]})")
+            continue
+        t = fit.tidy().reset_index().rename(columns={"Coefficient": "term"})
+        t = t[t.term == "lnP"]
+        t.insert(0, "model", name)
+        t["N"] = fit._N
+        t["sample"], t["seed"] = FRAC, SEED
+        rows.append(t)
+        log(f"{name:40s} elasticity {t.Estimate.iloc[0]:.3f} ({t['Std. Error'].iloc[0]:.3f}), N {fit._N:,}, "
+            f"{time.time() - t0:.0f} s")
+        if not TEST:                                                   # saved as it goes, other seeds kept
+            new = pd.concat(rows, ignore_index=True)
+            try:
+                old = pd.read_csv(OUT)
+                same = (old["sample"] == FRAC) & (old.seed == SEED) & old.model.isin(new.model)
+                new = pd.concat([old[~same], new], ignore_index=True).sort_values(["sample", "seed", "model"])
+            except FileNotFoundError:
+                pass
+            new.to_csv(OUT, index=False)
+    del d
 log("done")
