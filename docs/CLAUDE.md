@@ -317,7 +317,8 @@ his `energy` layer).
    time), missing references added (Chen-Roth, Chernozhukov et al., Cinelli-Hazlett, Clarke-Polselli, Oster);
    `scripts/build_prices.py` rebuilds `commodity_prices_annual.csv` from the Pink Sheet xlsx (byte-identical);
    Pink Sheet row of `docs/data_log.md` completed.
-8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
+8. Done (07.12.2026): `BRANCH = "main"` in notebooks 3, 4, 5 and 6, branch merged into `main` locally (push `main`
+   with GitHub Desktop, then check that notebook 6 runs from GitHub). Later changes: commit on `main` or merge again.
 
 Pushing: git in the Claude Code terminal has no GitHub credentials. Commit there, push with GitHub Desktop.
 
