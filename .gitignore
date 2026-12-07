@@ -53,3 +53,6 @@ Thumbs.db
 
 # Office lock files
 ~$*
+
+# Local folder written by notebook 6 when RECOMPUTE = True
+notebooks/recompute/
