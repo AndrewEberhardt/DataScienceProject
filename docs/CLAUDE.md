@@ -317,6 +317,11 @@ his `energy` layer).
    time), missing references added (Chen-Roth, Chernozhukov et al., Cinelli-Hazlett, Clarke-Polselli, Oster);
    `scripts/build_prices.py` rebuilds `commodity_prices_annual.csv` from the Pink Sheet xlsx (byte-identical);
    Pink Sheet row of `docs/data_log.md` completed.
+   Done (07.12.2026): only the .ipynb is submitted (no GitHub link). Notebook 6 now has an install cell (pyfixest,
+   rasterio if missing), a word count that skips when the file is not found, and A.8: the 12 scripts of the 9 km
+   models copied verbatim in cells `%%model_script <name> <args>` (RECOMPUTE = False by default; True downloads
+   the inputs to notebooks/recompute/, runs each script there and compares with GitHub). If a script in scripts/
+   changes, its cell in A.8 must be updated too. RECOMPUTE = True path not yet tested end to end.
 8. Done (07.12.2026): `BRANCH = "main"` in notebooks 3, 4, 5 and 6, branch merged into `main` locally (push `main`
    with GitHub Desktop, then check that notebook 6 runs from GitHub). Later changes: commit on `main` or merge again.
 
