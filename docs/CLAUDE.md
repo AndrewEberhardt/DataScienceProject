@@ -322,6 +322,12 @@ his `energy` layer).
    models copied verbatim in cells `%%model_script <name> <args>` (RECOMPUTE = False by default; True downloads
    the inputs to notebooks/recompute/, runs each script there and compares with GitHub). If a script in scripts/
    changes, its cell in A.8 must be updated too. RECOMPUTE = True path not yet tested end to end.
+   PAUSED (07.12.2026, user stopped the session): test of RECOMPUTE = True. Plan: copy of notebook 6 with only the
+   install cell, the setup cell, A.8 setup (RECOMPUTE = True), `main_model_data` and `sensitivity_main_model`, run
+   with nbconvert in a scratch folder (about 15 min, 10 GB): checks the downloads, the province assignment and that
+   sensitivity_9km.csv matches GitHub. Still open after that: code of the notebook 4/5 results (summary, inference,
+   controls_9km, identification_9km, effect_size_9km, beef files) is not in notebook 6; A.6 must mention that
+   Claude wrote the A.7 table and the A.8 intro (or the user rewrites them).
 8. Done (07.12.2026): `BRANCH = "main"` in notebooks 3, 4, 5 and 6, branch merged into `main` locally (push `main`
    with GitHub Desktop, then check that notebook 6 runs from GitHub). Later changes: commit on `main` or merge again.
 
