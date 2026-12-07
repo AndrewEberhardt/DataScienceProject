@@ -313,6 +313,10 @@ his `energy` layer).
    design (IV, other prices): out of scope before December 18.
    NEXT: the user writes the article text (notebook 6, 109 of 3,000 words on 02.12.2026); before submission,
    merge into main and switch BRANCH in notebooks 3 to 6 (task 8).
+   Done (07.12.2026): notebook 6 A.7 rewritten as a table (every file the article reads -> notebook or script, run
+   time), missing references added (Chen-Roth, Chernozhukov et al., Cinelli-Hazlett, Clarke-Polselli, Oster);
+   `scripts/build_prices.py` rebuilds `commodity_prices_annual.csv` from the Pink Sheet xlsx (byte-identical);
+   Pink Sheet row of `docs/data_log.md` completed.
 8. After merging into `main`: switch `BRANCH` to "main" in notebooks 3, 4, 5 and 6.
 
 Pushing: git in the Claude Code terminal has no GitHub credentials. Commit there, push with GitHub Desktop.
