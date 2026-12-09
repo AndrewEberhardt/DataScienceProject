@@ -133,3 +133,12 @@ Total indicatif : environ 3 000 mots.
 2. Réorganiser les cellules du notebook 6 selon ce plan, avec des placeholders "To write (Andrew)" mis à jour.
 3. Figure de la section 5 resserrée, selon la réponse du professeur.
 4. Vérifier la figure de la section 1 (perte par région) et la refaire au même style si besoin.
+
+## A NE PAS OUBLIER avant de rendre (ajouté le 09.12.2026)
+- [ ] Section 4, deuxième figure (part de la perte due aux prix) : le professeur a dit "the difference ... was too wide".
+      Lui demander s'il parle de l'intervalle 8-24 % ou de l'écart 5 % / 16 % / un tiers (Berman). Selon la réponse :
+      montrer l'intervalle autrement, ou simplifier la figure à 3 barres (Berman 36 %, principal 16 %, plancher 5 %).
+- [ ] Section 4, échelle des contrôles : l'étape 3 remonte (0,64 -> 0,72). Pas de commentaire dans le texte principal ;
+      une phrase en annexe A.4 si besoin.
+- [ ] A.7 : dire que Claude a proposé des exemples de texte (sous-titre, accroche, sections) que l'équipe a reformulés.
+- [ ] Partout : "one third" pour Berman et al. (article publié), 35 % seulement en citant le working paper.
