@@ -142,3 +142,7 @@ Total indicatif : environ 3 000 mots.
       une phrase en annexe A.4 si besoin.
 - [ ] A.7 : dire que Claude a proposé des exemples de texte (sous-titre, accroche, sections) que l'équipe a reformulés.
 - [ ] Partout : "one third" pour Berman et al. (article publié), 35 % seulement en citant le working paper.
+- [ ] EN DERNIER, quand le texte est fini : pousser, ouvrir le notebook 6 dans Jupyter, "Restart & Run All", enregistrer,
+      vérifier que les 8 figures et le tableau 1 sont là (les sorties des cellules modifiées sont vides dans la version
+      commitée), commiter, pousser, puis rendre CE fichier sur Moodle (18 décembre, 16:00).
+- [ ] Légendes des figures 1 à 8 et du tableau 1 : écrites par Claude (descriptives), à relire ou reformuler.
