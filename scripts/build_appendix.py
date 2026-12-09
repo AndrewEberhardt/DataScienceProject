@@ -22,20 +22,20 @@ NOTEBOOKS = [("3-Crop-Price-Index", "Notebook 3, crop price index"),
              ("4-Grid-Regressions", "Notebook 4, grid-cell regressions"),
              ("5-Beef-Exports", "Notebook 5, beef")]
 PREPARATION = ["build_grid_panel", "assemble_grid_panel", "build_prices", "build_protected_areas", "build_beef_data",
-               "build_market_share", "compare_berman"]
+               "build_market_share", "compare_berman", "build_cropland"]
 CHECKS = ["main_model_data", "permutation_main_model", "sensitivity_main_model", "ppml_main_model", "ppml_effect_size",
           "dml_main_model", "log_constant_main_model", "leads_shape_main_model", "leads_diagnostic", "permutation_leads",
-          "heterogeneity_main_model", "ppml_heterogeneity", "protected_main_model"]
+          "heterogeneity_main_model", "ppml_heterogeneity", "heterogeneity_land", "protected_main_model"]
 RUNS = [  # scripts rerun with RECOMPUTE = True, in this order, with their arguments (";" separates runs)
     ("build_prices", ""), ("permutation_main_model", "1000"), ("sensitivity_main_model", ""),
     ("ppml_main_model", "0.2 0 1,2,3,4; folds 1,4; 1.0 0 1"), ("ppml_effect_size", ""), ("dml_main_model", ""),
     ("log_constant_main_model", ""), ("leads_shape_main_model", ""), ("leads_diagnostic", ""),
     ("permutation_leads", "1000; loo"), ("heterogeneity_main_model", ""), ("ppml_heterogeneity", ""),
-    ("protected_main_model", ""),
+    ("heterogeneity_land", ""), ("protected_main_model", ""),
 ]
 INPUTS = ["data/raw/crops/CMO-Historical-Data-Annual.xlsx"] + ["data/processed/" + f for f in [
     "grid_cells.csv.gz", "grid_suitability.csv.gz", "grid_protected.csv.gz", "grid_cattle.csv.gz",
-    "commodity_prices_annual.csv", "shock_panel.csv"]]
+    "commodity_prices_annual.csv", "shock_panel.csv", "province_cropland.csv"]]
 
 INTRO = """### A.8 All the code
 Every result of this article comes from the code below: the crop price index (notebook 3), the regressions
