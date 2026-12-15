@@ -1,6 +1,6 @@
 # --- Data ---
 # Data files in data/ ARE committed: the graders load them from GitHub with URL links
-# (see README "Where to put the data"). Files must stay under 100 MB (GitHub limit).
+# (notebook 6 reads them by URL). Files must stay under 100 MB (GitHub limit).
 # Data files anywhere else in the repo are ignored:
 *.csv
 *.tsv
@@ -56,3 +56,6 @@ Thumbs.db
 
 # Local folder written by notebook 6 when RECOMPUTE = True
 notebooks/recompute/
+
+# Local notes for Claude Code (not published)
+docs/CLAUDE.md
