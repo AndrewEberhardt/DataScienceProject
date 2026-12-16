@@ -21,8 +21,9 @@ NB = "notebooks/6-Article.ipynb"
 NOTEBOOKS = [("3-Crop-Price-Index", "Notebook 3, crop price index"),
              ("4-Grid-Regressions", "Notebook 4, grid-cell regressions"),
              ("5-Beef-Exports", "Notebook 5, beef")]
-PREPARATION = ["build_grid_panel", "assemble_grid_panel", "build_prices", "build_protected_areas", "build_beef_data",
-               "build_market_share", "compare_berman", "build_cropland"]
+# Data preparation scripts (build_*.py) are not shown: the course asks not to include data cleaning. They stay in
+# scripts/ on GitHub. compare_berman.py is shown because it produces a result (Appendix A.3).
+REPLICATION = ["compare_berman"]
 CHECKS = ["main_model_data", "permutation_main_model", "sensitivity_main_model", "ppml_main_model", "ppml_effect_size",
           "dml_main_model", "log_constant_main_model", "leads_shape_main_model", "leads_diagnostic", "permutation_leads",
           "heterogeneity_main_model", "ppml_heterogeneity", "heterogeneity_land", "protected_main_model"]
@@ -39,11 +40,12 @@ INPUTS = ["data/raw/crops/CMO-Historical-Data-Annual.xlsx"] + ["data/processed/"
 
 INTRO = """### A.8 All the code
 Every result of this article comes from the code below: the crop price index (notebook 3), the regressions
-(notebook 4), beef (notebook 5) and the scripts of the data preparation and of the checks of the main model (folder
+(notebook 4), beef (notebook 5), the comparison with Berman et al.'s files and the checks of the main model (folder
 `scripts/` of the repository). Click a line to open its code. By default this notebook reads the saved results from
 GitHub. With `RECOMPUTE = True`, the next cell downloads the same notebooks and scripts from GitHub, reruns them
 (several hours, about 13 GB of RAM) and compares every result file with the one on GitHub. The data preparation from
-the raw satellite, protected area and trade files (about 40 GB, outside the repository) is shown but not rerun.
+the raw satellite, protected area and trade files (about 40 GB, outside the repository) is not shown: its scripts
+(`scripts/build_*.py`) are on GitHub.
 """
 
 RUNNER = r'''# A.8 Rerun all the code (RECOMPUTE = True): several hours and about 13 GB of RAM. The notebooks and scripts shown in
@@ -166,7 +168,7 @@ def a8_cells():
     code = {"cell_type": "code", "execution_count": None, "id": secrets.token_hex(4),
             "metadata": {"jupyter": {"source_hidden": True}}, "outputs": [], "source": runner.splitlines(keepends=True)}
     cells = [md(INTRO), code,
-             md(script_blocks("Data preparation (run once locally; `build_prices.py` is also rerun above)", PREPARATION))]
+             md(script_blocks("Comparison with Berman et al.'s replication files (Appendix A.3)", REPLICATION))]
     cells += [md(notebook_blocks(n, t)) for n, t in NOTEBOOKS]
     cells.append(md(script_blocks("Checks of the main model at 9 km (scripts)", CHECKS)))
     return cells
